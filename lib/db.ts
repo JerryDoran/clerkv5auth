@@ -35,7 +35,13 @@ export async function dbConnect() {
       useFindAndModify: false,
     };
 
-    cached.promise = cached.promise || mongoose.connect(MONGODB_URI, opts);
+    cached.promise =
+      cached.promise ||
+      mongoose.connect(MONGODB_URI, {
+        dbName: 'clerkauthv5',
+        connectTimeoutMS: 30000,
+        bufferCommands: false,
+      });
   }
   try {
     cached.conn = await cached.promise;
